@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>توماس - مطور ويب وتطبيقات</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --neon-green: #deff9a;
+            --cyber-blue: #00d2ff;
+            --bg-dark: #050505;
+            --glass-card: rgba(20, 20, 20, 0.9);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        body { 
+            font-family: 'Cairo', sans-serif; 
+            background-color: var(--bg-dark); 
+            color: #fff; 
+            overflow: hidden; 
+            touch-action: none;
+        }
+
+        .bg-grid {
+            position: fixed;
+            inset: 0;
+            background-image: linear-gradient(rgba(222, 255, 154, 0.02) 1px, transparent 1px), 
+                              linear-gradient(90deg, rgba(222, 255, 154, 0.02) 1px, transparent 1px);
+            background-size: 30px 30px;
+            z-index: -1;
+        }
+
+        .presentation {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+        }
+
+        .slide {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 25px;
+            text-align: center;
+            opacity: 0;
+            visibility: hidden;
+            transform: scale(0.9);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .slide.active {
+            opacity: 1;
+            visibility: visible;
+            transform: scale(1);
+        }
+
+        h1 { font-family: 'Orbitron', sans-serif; font-size: 2.2rem; color: var(--neon-green); margin-bottom: 10px; line-height: 1.2; }
+        h2 { font-size: 1.5rem; color: var(--cyber-blue); margin-bottom: 15px; }
+        p { font-size: 1rem; color: #ccc; line-height: 1.5; max-width: 100%; }
+
+        .card {
+            background: var(--glass-card);
+            border: 1px solid rgba(222, 255, 154, 0.1);
+            padding: 20px;
+            border-radius: 15px;
+            width: 100%;
+            margin-top: 15px;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+            transition: 0.3s;
+        }
+        
+        .whatsapp-card:active {
+            transform: scale(0.95);
+            background: rgba(37, 211, 102, 0.2);
+            border-color: #25d366;
+        }
+
+        .icon-box {
+            font-size: 3rem;
+            color: var(--neon-green);
+            margin-bottom: 15px;
+        }
+
+        .controls {
+            position: fixed;
+            bottom: 20px;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 30px;
+            z-index: 100;
+        }
+
+        .nav-btn {
+            background: rgba(0,0,0,0.7);
+            border: 1px solid var(--neon-green);
+            color: var(--neon-green);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.2rem;
+            box-shadow: 0 0 10px rgba(222, 255, 154, 0.2);
+        }
+
+        .page-indicator {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            font-family: 'Orbitron';
+            color: var(--neon-green);
+            font-size: 0.8rem;
+            background: rgba(0,0,0,0.5);
+            padding: 5px 12px;
+            border-radius: 20px;
+        }
+
+        .badge {
+            background: var(--neon-green);
+            color: #000;
+            font-size: 0.7rem;
+            font-weight: 900;
+            padding: 2px 10px;
+            border-radius: 4px;
+            margin-bottom: 10px;
+            display: inline-block;
+        }
+
+        .swipe-hint {
+            position: fixed;
+            bottom: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.7rem;
+            opacity: 0.5;
+            animation: bounce 2s infinite;
+            color: var(--neon-green);
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translate(-50%, 0);}
+            40% {transform: translate(-50%, -5px);}
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-grid"></div>
+    <div class="page-indicator" id="pageInfo">01 / 18</div>
+
+    <div class="presentation" id="presentation">
+        
+        <!-- 1: الغلاف -->
+        <div class="slide active">
+            <div class="badge">SECURE ACCESS</div>
+            <h1>TOMAS CLOUD</h1>
+            <h2>مطور ويب وتطبيقات</h2>
+            <p>حلول برمجية متكاملة وفائقة الحماية من تصميم المطور توماس شينودة.</p>
+        </div>
+
+        <!-- 2: المهارات -->
+        <div class="slide">
+            <div class="icon-box"><i class="fas fa-layer-group"></i></div>
+            <h2>تطوير شامل (Full-Stack)</h2>
+            <p>من تصميم الواجهات العصرية إلى بناء قواعد البيانات المعقدة والحماية الفائقة.</p>
+        </div>
+
+        <!-- 3: تطبيقات الأندرويد -->
+        <div class="slide">
+            <div class="icon-box"><i class="fab fa-android"></i></div>
+            <h2>مطور تطبيقات أندرويد</h2>
+            <p>تحويل المواقع إلى تطبيقات APK احترافية تدعم الإشعارات والسرعة العالية.</p>
+        </div>
+
+        <!-- 4: مشروع مدرسة نزلة عبيد -->
+        <div class="slide">
+            <div class="badge">PROJECT 01</div>
+            <h2>مدرسة نزلة عبيد</h2>
+            <div class="card">
+                <p>نظام إداري ضخم لإدارة حضور الطلاب وتوليد تقارير الإكسيل بضغطة زر.</p>
+            </div>
+        </div>
+
+        <!-- 5: منصة الديب -->
+        <div class="slide">
+            <div class="badge">PROJECT 02</div>
+            <h2>منصة الديب التعليمية</h2>
+            <div class="card">
+                <p>منصة تعليمية تفاعلية مع حماية كاملة للمحتوى من السرقة أو النسخ.</p>
+            </div>
+        </div>
+
+        <!-- 6: نظام الدرجات -->
+        <div class="slide">
+            <div class="badge">PROJECT 03</div>
+            <h2>نظام نتائج الطلاب</h2>
+            <div class="card">
+                <p>نظام سحابي لحظي يربط نتائج الطلاب بأولياء الأمور عبر شبكة آمنة.</p>
+            </div>
+        </div>
+
+        <!-- 7: حماية الكود -->
+        <div class="slide">
+            <div class="icon-box"><i class="fas fa-user-secret"></i></div>
+            <h2>حماية "ZigZag" الحصرية</h2>
+            <p>أكوادك وتصميماتك محمية تماماً ضد النسخ بفضل خوارزميات التشفير الخاصة بنا.</p>
+        </div>
+
+        <!-- 8: الربط السحابي -->
+        <div class="slide">
+            <div class="icon-box"><i class="fas fa-cloud"></i></div>
+            <h2>Firebase Cloud</h2>
+            <p>نعتمد على سيرفرات جوجل السحابية لضمان سرعة فائقة واستقرار بنسبة 100%.</p>
+        </div>
+
+        <!-- 9: التصميم المتجاوب -->
+        <div class="slide">
+            <div class="icon-box"><i class="fas fa-mobile-alt"></i></div>
+            <h2>Responsive UI</h2>
+            <p>كل بكسل في موقعك يتم ضبطه ليعمل بشكل مثالي على جميع أنواع الهواتف.</p>
+        </div>
+
+        <!-- 10: كود نظيف -->
+        <div class="slide">
+            <h2>فلسفة الكود النظيف</h2>
+            <div class="card" style="font-family: monospace; font-size: 0.8rem; text-align: left; direction: ltr;">
+                // Clean & Secure Code <br>
+                const dev = "Tomas Shenouda"; <br>
+                if (secure) deploy();
+            </div>
+        </div>
+
+        <!-- 11: السرعة -->
+        <div class="slide">
+            <div class="icon-box"><i class="fas fa-bolt"></i></div>
+            <h2>سرعة الاستجابة</h2>
+            <p>تحسين الصور والملفات البرمجية لجعل الموقع يفتح في أقل من ثانية.</p>
+        </div>
+
+        <!-- 12: المعدات -->
+        <div class="slide">
+            <h2>أجهزة Dell فائقة الأداء</h2>
+            <p>نستخدم أقوى محطات العمل لضمان دقة التنفيذ وسرعة التسليم.</p>
+        </div>
+
+        <!-- 13: الدعم الفني -->
+        <div class="slide">
+            <div class="icon-box"><i class="fas fa-headset"></i></div>
+            <h2>دعم مستمر 24/7</h2>
+            <p>فريقنا معك دائماً لتحديث موقعك وحل أي مشكلات تقنية فور ظهورها.</p>
+        </div>
+
+        <!-- 14: الهوية التجارية -->
+        <div class="slide">
+            <h2>بناء الهوية البصرية</h2>
+            <p>نصمم شعارات وألوان تتناسب مع طبيعة مشروعك لجذب انتباه العملاء.</p>
+        </div>
+
+        <!-- 15: التقارير الذكية -->
+        <div class="slide">
+            <div class="icon-box"><i class="fas fa-file-excel"></i></div>
+            <h2>أتمتة البيانات</h2>
+            <p>تحويل العمل اليدوي إلى تقارير إلكترونية منظمة توفر الوقت والجهد.</p>
+        </div>
+
+        <!-- 16: الذكاء الاصطناعي -->
+        <div class="slide">
+            <h2>رؤية AI المستقبلية</h2>
+            <p>ندمج تقنيات الذكاء الاصطناعي لجعل موقعك أكثر ذكاءً وتفاعلاً.</p>
+        </div>
+
+        <!-- 17: الضمان -->
+        <div class="slide">
+            <div class="icon-box"><i class="fas fa-certificate"></i></div>
+            <h2>ضمان حقيقي</h2>
+            <p>نضمن لك خلو الموقع من الأخطاء البرمجية وحمايته ضد الهجمات الإلكترونية.</p>
+        </div>
+
+        <!-- 18: تواصل معنا -->
+        <div class="slide">
+            <h1>ابدأ الآن</h1>
+            <p>حوّل فكرتك إلى واقع رقمي آمن واحترافي.</p>
+            <a href="https://wa.me/201288769853" class="card whatsapp-card" style="border-color: #25d366;">
+                <i class="fab fa-whatsapp" style="color: #25d366; font-size: 1.5rem; vertical-align: middle; margin-left: 10px;"></i>
+                <strong>تواصل واتساب اضغط هنا</strong>
+            </a>
+            <p style="margin-top: 30px; font-size: 0.8rem; opacity: 0.5;">Tomas Shenouda &copy; 2024</p>
+        </div>
+
+    </div>
+
+    <div class="swipe-hint">اسحب لليمين أو اليسار للتنقل</div>
+
+    <div class="controls">
+        <button class="nav-btn" onclick="moveSlide(-1)"><i class="fas fa-chevron-right"></i></button>
+        <button class="nav-btn" onclick="moveSlide(1)"><i class="fas fa-chevron-left"></i></button>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const pageInfo = document.getElementById('pageInfo');
+        
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        document.addEventListener('touchstart', e => {
+            touchStartX = e.changedTouches[0].screenX;
+        });
+
+        document.addEventListener('touchend', e => {
+            touchEndX = e.changedTouches[0].screenX;
+            handleSwipe();
+        });
+
+        function handleSwipe() {
+            if (touchEndX < touchStartX - 50) moveSlide(1);
+            if (touchEndX > touchStartX + 50) moveSlide(-1);
+        }
+
+        function updateDisplay() {
+            slides.forEach((s, i) => {
+                s.classList.toggle('active', i === currentSlide);
+            });
+            pageInfo.innerText = `${(currentSlide + 1).toString().padStart(2, '0')} / 18`;
+        }
+
+        function moveSlide(step) {
+            if (step === 1 && currentSlide < slides.length - 1) currentSlide++;
+            if (step === -1 && currentSlide > 0) currentSlide--;
+            updateDisplay();
+        }
+
+        updateDisplay();
+    </script>
+</body>
+</html>
+
